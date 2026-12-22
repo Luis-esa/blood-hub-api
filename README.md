@@ -42,6 +42,7 @@ API REST em **ASP.NET Core (.NET 10)** para gestão de doadores e doações de s
 3. Acesse:
    - Swagger: `http://localhost:5002/swagger`
    - API: `http://localhost:5002/api/doadores`
+   - Documentação completa (Etapa 1.4): [docs/API.md](docs/API.md)
 
 ### Configuração do banco
 Padrão (compatível com o `docker-compose`): `localhost:3306`, banco `bloodhub`, usuário `bloodhub`, senha `bloodhub`.
