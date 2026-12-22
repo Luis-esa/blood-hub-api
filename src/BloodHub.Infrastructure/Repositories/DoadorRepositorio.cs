@@ -12,7 +12,7 @@ public sealed class DoadorRepositorio(BloodHubDbContext db) : IDoadorRepositorio
     public async Task<int> InserirAsync(Doador doador)
     {
         _db.Doadores.Add(doador);
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return doador.Id;
     }
 
@@ -60,9 +60,7 @@ public sealed class DoadorRepositorio(BloodHubDbContext db) : IDoadorRepositorio
             doador.Endereco,
             doador.Ativo
         });
-        // preserve CriadoEm (not set) and let DB/EF handle AtualizadoEm via concurrency token? we'll set explicitly.
-        existente.AtualizadoEm = DateTime.UtcNow;
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return true;
     }
 
@@ -71,8 +69,7 @@ public sealed class DoadorRepositorio(BloodHubDbContext db) : IDoadorRepositorio
         var existente = await _db.Doadores.FirstOrDefaultAsync(d => d.Id == id);
         if (existente is null) return false;
         existente.Ativo = false;
-        existente.AtualizadoEm = DateTime.UtcNow;
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return true;
     }
 
@@ -81,7 +78,7 @@ public sealed class DoadorRepositorio(BloodHubDbContext db) : IDoadorRepositorio
         var existente = await _db.Doadores.FirstOrDefaultAsync(d => d.Id == id);
         if (existente is null) return false;
         _db.Doadores.Remove(existente);
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return true;
     }
 

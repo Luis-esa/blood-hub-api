@@ -12,7 +12,7 @@ public sealed class DoacaoRepositorio(BloodHubDbContext db) : IDoacaoRepositorio
     public async Task<int> InserirAsync(Doacao doacao)
     {
         _db.Doacoes.Add(doacao);
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return doacao.Id;
     }
 
@@ -30,7 +30,7 @@ public sealed class DoacaoRepositorio(BloodHubDbContext db) : IDoacaoRepositorio
         existente.LocalColeta = doacao.LocalColeta;
         existente.Observacao = doacao.Observacao;
 
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return true;
     }
 
@@ -39,7 +39,7 @@ public sealed class DoacaoRepositorio(BloodHubDbContext db) : IDoacaoRepositorio
         var existente = await _db.Doacoes.FirstOrDefaultAsync(d => d.Id == id);
         if (existente is null) return false;
         _db.Doacoes.Remove(existente);
-        await _db.SaveChangesAsync();
+        await DbExceptionTranslator.SaveChangesAsync(_db);
         return true;
     }
 

@@ -19,10 +19,9 @@ public sealed class DoacaoConfiguration : IEntityTypeConfiguration<Doacao>
         builder.Property(x => x.Status).HasColumnName("status").HasMaxLength(20).HasDefaultValue("Realizada").IsRequired();
         builder.Property(x => x.MotivoRecusa).HasColumnName("motivo_recusa").HasMaxLength(255);
         builder.Property(x => x.LocalColeta).HasColumnName("local_coleta").HasMaxLength(120).HasDefaultValue("Hemocentro Central").IsRequired();
-        builder.Property(x => x.Observacao).HasColumnName("observacao").HasMaxLength(255);
+        builder.Property(x => x.Observacao).HasColumnName("observacao").HasMaxLength(500);
         builder.Property(x => x.CriadoEm).HasColumnName("criado_em").HasColumnType("datetime").HasDefaultValueSql("CURRENT_TIMESTAMP").ValueGeneratedOnAdd();
 
-        builder.HasIndex(x => x.DoadorId).HasDatabaseName("idx_doacoes_doador_id");
-        builder.HasIndex(x => x.DataDoacao).HasDatabaseName("idx_doacoes_data_doacao");
+        builder.HasIndex(x => new { x.DoadorId, x.DataDoacao }).HasDatabaseName("ix_doacoes_doador_data");
     }
 }

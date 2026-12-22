@@ -13,12 +13,13 @@ public sealed class DoadorConfiguration : IEntityTypeConfiguration<Doador>
 
         builder.Property(x => x.Id).HasColumnName("id");
         builder.Property(x => x.Nome).HasColumnName("nome").HasMaxLength(120).IsRequired();
-        builder.Property(x => x.Cpf).HasColumnName("cpf").HasMaxLength(14).IsRequired();
+        builder.Property(x => x.Cpf).HasColumnName("cpf").HasMaxLength(11).IsFixedLength().IsRequired();
         builder.HasIndex(x => x.Cpf).IsUnique().HasDatabaseName("uq_doadores_cpf");
+        builder.HasIndex(x => x.Nome).HasDatabaseName("ix_doadores_nome");
         builder.Property(x => x.DataNascimento).HasColumnName("data_nascimento").HasColumnType("date").IsRequired();
-        builder.Property(x => x.TipoSanguineo).HasColumnName("tipo_sanguineo").HasMaxLength(2).IsRequired();
-        builder.Property(x => x.FatorRh).HasColumnName("fator_rh").HasMaxLength(1).IsRequired();
-        builder.Property(x => x.Sexo).HasColumnName("sexo").HasMaxLength(1).IsRequired();
+        builder.Property(x => x.TipoSanguineo).HasColumnName("tipo_sanguineo").HasMaxLength(3).IsRequired();
+        builder.Property(x => x.FatorRh).HasColumnName("fator_rh").HasMaxLength(1).IsFixedLength().IsRequired();
+        builder.Property(x => x.Sexo).HasColumnName("sexo").HasMaxLength(1).IsFixedLength().IsRequired();
         builder.Property(x => x.Peso).HasColumnName("peso").HasPrecision(5, 2).IsRequired();
         builder.Property(x => x.Telefone).HasColumnName("telefone").HasMaxLength(20);
         builder.Property(x => x.Email).HasColumnName("email").HasMaxLength(150);
