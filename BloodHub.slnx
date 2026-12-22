@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BloodHub.Application/BloodHub.Application.csproj" />
+    <Project Path="src/BloodHub.Domain/BloodHub.Domain.csproj" />
+    <Project Path="src/BloodHub.Infrastructure/BloodHub.Infrastructure.csproj" />
+    <Project Path="src/BloodHub.Presentation/BloodHub.Presentation.csproj" />
+  </Folder>
+</Solution>
